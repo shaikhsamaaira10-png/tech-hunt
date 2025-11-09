@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>10-Round Riddle Passcodes</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b1220;
+    color: #f0f0f0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .wrap {
+    max-width: 700px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  }
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  #riddleBox {
+    margin: 20px 0;
+    font-size: 18px;
+  }
+  input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 60%;
+    font-size: 16px;
+    margin-right: 6px;
+  }
+  button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #7c3aed;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .success {
+    color: #7fff7f;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Riddle Treasure Hunt</h1>
+    <div id="riddleBox">Press start to begin your hunt!</div>
+    <input id="passInput" type="text" placeholder="Enter passcode" style="display:none">
+    <button id="submitBtn">Start</button>
+    <div id="message" class="success"></div>
+  </div>
+
+<script>
+const ROUNDS = [
+  {q:"Through storm and sorrow legends fell, Hope is bound in Hell’s cold knell, But truth still waits within the shell.", a:"#8384"},
+  {q:"Shadows fall, yet the sky remains still, Beyond sorrow lies choice, Not all who rise are free.", a:"@1900"},
+  {q:"The path fades beneath golden dust, Between memory and Heaven stands reason, Few dare to walk that bridge.", a:"/2234/"},
+  {q:"Smoke rises from the ashes of devotion, Behind shadow and Temple breathes purity, Not all who seek will find it.", a:"#5678"},
+  {q:"The forest ends where shadows deepen, Beyond reason and Cave lies choice, Enter, and the dark will listen.", a:"@1234"},
+  {q:"The air trembles where hope once lived, Between fire and Flame breathes desire, Touch it, and you’ll remember pain.", a:"#6676"},
+  {q:"Moonlight bends across worn stone, Past love and Grave stands memory, Some echoes never fade.", a:"@3333"},
+  {q:"The wind whispers of beginnings undone, Within shadow and World lies balance, The center moves though nothing turns.", a:"#1122"},
+];
+
+let round = 0;
+const riddleBox = document.getElementById('riddleBox');
+const input = document.getElementById('passInput');
+const btn = document.getElementById('submitBtn');
+const message = document.getElementById('message');
+
+btn.addEventListener('click', ()=>{
+  if(btn.textContent === 'Start'){
+    startRound();
+    return;
+  }
+  if(btn.textContent === 'Start Over'){
+    location.reload();
+    return;
+  }
+  checkAnswer();
+});
+
+function startRound(){
+  if(round < ROUNDS.length){
+    riddleBox.textContent = `Round ${round+1}: ${ROUNDS[round].q}`;
+    input.style.display = 'inline-block';
+    input.value = '';
+    input.focus();
+    btn.textContent = 'Submit';
+    message.textContent = '';
+  } else {
+    finishHunt();
+  }
+}
+
+function checkAnswer(){
+  const val = input.value.trim().toLowerCase();
+  if(!val){
+    message.textContent = 'Please enter your answer.';
+    return;
+  }
+  if(val === ROUNDS[round].a.toLowerCase()){
+    round++;
+    if(round < ROUNDS.length){
+      riddleBox.textContent = `✅ Correct! Next Round ${round+1}: ${ROUNDS[round].q}`;
+      input.value = '';
+      message.textContent = '';
+    } else {
+      finishHunt();
+    }
+  } else {
+    message.textContent = '❌ Wrong answer, try again!';
+  }
+}
+
+function finishHunt(){
+  riddleBox.textContent = '🎉 Hey! You have successfully completed the hunt!';
+  input.style.display = 'none';
+  btn.textContent = 'Start Over';
+  message.textContent = '';
+}
+</script>
+</body>
+</html>
